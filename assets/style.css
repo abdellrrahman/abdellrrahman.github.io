@@ -45,7 +45,7 @@ h1 { margin-block: .9rem 1.2rem; font: 700 clamp(2.4rem, 8.5vw, 5rem)/1.12 var(-
 .stop { color: var(--live); }
 .lead { font-size: 1.2rem; color: var(--ink-soft); }
 
-ul { display: grid; gap: 1.9rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin-block-start: 2.8rem; padding: 0; list-style: none; }
+ul { display: grid; gap: 1.9rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin-block-start: 2.8rem; padding: 0; list-style: none; }
 .card, .btn { color: inherit; text-decoration: none; border: 1.6px solid var(--ink); transition: transform .12s, box-shadow .12s; }
 .card { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.3rem; border-radius: 10px; background: #fdfcfa; box-shadow: 5px 5px 0 var(--ink); }
 .card:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
@@ -63,6 +63,7 @@ ul { display: grid; gap: 1.9rem 1.4rem; grid-template-columns: repeat(auto-fit, 
 @media (prefers-reduced-motion: no-preference) {
   .card:hover .pose, .card:focus-visible .pose { background-position-x: 0; animation: frames .7s steps(2) infinite; }
 }
+@media (max-width: 400px) { .card { gap: .6rem; } .pose { margin-inline-end: -.8rem; } }
 @media (max-width: 370px) { .pose { display: none; } }
 .sleeping { display: block; margin-block-end: 1.5rem; image-rendering: pixelated; }
 
