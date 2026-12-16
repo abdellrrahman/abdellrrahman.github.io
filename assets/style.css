@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1f1d1a;
+  --ink-soft: #4a4844;
+  --sun: #ffd23f;
+  --live: #ff5a36;
+  --display: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 2.5rem 1.25rem;
+  color: var(--ink);
+  background: #f6f3ec radial-gradient(#d9d4c9 1.25px, transparent 1.35px) 0 0 / 19.2px 19.2px;
+  font: 1.0625rem/1.6 Arial, Helvetica, sans-serif;
+}
+main { width: min(100%, 860px); margin-inline: auto; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; }
+/* The file is 54x54 pixel art: show it at multiples of 54 so it stays sharp. */
+.avatar { flex: none; width: 216px; height: 216px; box-sizing: content-box; border: 1.6px solid var(--ink); border-radius: 10px; box-shadow: 5px 5px 0 var(--ink); image-rendering: pixelated; }
+@media (max-width: 700px) {
+  header { flex-direction: column-reverse; align-items: start; gap: 1.6rem; }
+  .avatar { width: 108px; height: 108px; }
+}
+.label { font: 700 .82rem/1.5 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+h1 { margin-block: .9rem 1.2rem; font: 700 clamp(2.4rem, 8.5vw, 5rem)/1.12 var(--display); letter-spacing: -.015em; }
+.hl { padding-inline: .12em; background: linear-gradient(transparent 12%, var(--sun) 12%, var(--sun) 92%, transparent 92%); }
+.stop { color: var(--live); }
+.lead { font-size: 1.2rem; color: var(--ink-soft); }
+
+ul { display: grid; gap: 1.9rem 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin-block-start: 2.8rem; padding: 0; list-style: none; }
+.card, .btn { color: inherit; text-decoration: none; border: 1.6px solid var(--ink); transition: transform .12s, box-shadow .12s; }
+.card { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.3rem; border-radius: 10px; background: #fdfcfa; box-shadow: 5px 5px 0 var(--ink); }
+.card:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+.card i { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border: 1.6px solid var(--ink); border-radius: 8px; }
+.card svg { width: 1.6rem; height: 1.6rem; }
+.card b { display: block; font: 700 1.15rem/1.3 var(--display); }
+
+/* poses.png: one row per pose, two 48x54 frames each, shown at double size.
+   The character stands on the card's bottom edge and its head pokes out the top. */
+.pose { flex: none; align-self: end; width: 96px; height: 108px; margin-inline-start: auto; margin-block: -3rem -1.2rem; background: url("/assets/poses.png") 0 0 / 192px 432px; image-rendering: pixelated; }
+.laptop { background-position-y: -108px; }
+.phone { background-position-y: -216px; }
+.wave { background-position: -96px -324px; }
+@keyframes frames { to { background-position-x: -192px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .pose, .card:focus-visible .pose { background-position-x: 0; animation: frames .7s steps(2) infinite; }
+}
+@media (max-width: 370px) { .pose { display: none; } }
+.sleeping { display: block; margin-block-end: 1.5rem; image-rendering: pixelated; }
+
+.mint { background: #b3f0d0; }
+.pink { background: #ffc4e1; }
+.blue { background: #a9d6ff; }
+.peach { background: #ffcfb0; }
+
+.btn { display: inline-block; margin-block-start: 2rem; padding: .85rem 1.45rem; border-radius: 8px; background: var(--sun); box-shadow: 0 6px 0 var(--live); font-weight: 700; }
+.btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--live); }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
