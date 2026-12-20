@@ -59,9 +59,10 @@ li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no gap beside an odd la
 .card svg { width: 1.6rem; height: 1.6rem; }
 .card b { display: block; font: 700 1.15rem/1.3 var(--display); }
 
-/* poses.png: one row per pose, two 48x54 frames each, shown at double size.
+/* Raise ?v= here, and on style.css in both HTML pages, whenever the file changes: browsers keep old copies.
+   poses.png: one row per pose, two 48x54 frames each, shown at double size.
    The character stands on the card's bottom edge and its head pokes out the top. */
-.pose { flex: none; align-self: end; width: 96px; height: 108px; margin-inline-start: auto; margin-block: -3rem -1.2rem; background: url("/assets/poses.png") 0 0 / 192px 540px; image-rendering: pixelated; }
+.pose { flex: none; align-self: end; width: 96px; height: 108px; margin-inline-start: auto; margin-block: -3rem -1.2rem; background: url("/assets/poses.png?v=2") 0 0 / 192px 540px; image-rendering: pixelated; }
 .laptop { background-position-y: -108px; }
 .phone { background-position-y: -216px; }
 .book { background-position-y: -324px; }
@@ -75,7 +76,7 @@ li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no gap beside an odd la
 
 /* bed.png: three sleeping frames, then one awake. Open = awake. */
 .sleeper { position: relative; width: 96px; margin-block-start: 2.8rem; }
-.sleeper summary { width: 96px; height: 108px; background: url("/assets/bed.png") 0 0 / 384px 108px; image-rendering: pixelated; list-style: none; cursor: pointer; }
+.sleeper summary { width: 96px; height: 108px; background: url("/assets/bed.png?v=2") 0 0 / 384px 108px; image-rendering: pixelated; list-style: none; cursor: pointer; }
 .sleeper summary::-webkit-details-marker { display: none; }
 .sleeper[open] summary { background-position-x: -288px; }
 .sleeper p { position: absolute; left: calc(100% + .7rem); bottom: 12px; width: 150px; padding: .5rem .9rem; border: 1.6px solid var(--ink); border-radius: 10px; background: #fdfcfa; box-shadow: 3px 3px 0 var(--ink); font: 1.5rem/1.4 "Arabic Pixel 2", Arial, sans-serif; text-align: center; }
