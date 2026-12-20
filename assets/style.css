@@ -71,6 +71,8 @@ li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no gap beside an odd la
 @media (prefers-reduced-motion: no-preference) {
   .card:hover .pose, .card:focus-visible .pose { background-position-x: 0; animation: frames .7s steps(2) infinite; }
 }
+/* Touchscreens have no hover, so the Claude pet always jumps there. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) { .play { animation: frames 1.2s steps(2) infinite; } }
 @media (max-width: 400px) { .card { gap: .6rem; } .pose { margin-inline-end: -.8rem; } }
 @media (max-width: 370px) { .pose { display: none; } }
 
