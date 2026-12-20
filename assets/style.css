@@ -114,3 +114,42 @@ footer a { color: inherit; }
 
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Project guide pages (Arabic, right to left). */
+.guide { font: 1.125rem/1.85 "Segoe UI", Tahoma, Arial, sans-serif; }
+.guide main { width: min(100%, 720px); }
+.guide h1 { letter-spacing: 0; font-size: clamp(2.2rem, 8vw, 4rem); }
+.guide h2 { margin-block: 3.2rem 1rem; font-size: 1.7rem; line-height: 1.4; }
+.guide h3 { font: 700 1.25rem/1.6 var(--display); }
+.guide main a:not(.btn, .back) { color: inherit; text-underline-offset: .2em; }
+.guide bdi { font-weight: 600; }
+.back { display: inline-block; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-block: 1.8rem 1.4rem; }
+.actions .btn { margin: 0; }
+.btn.plain { background: #fdfcfa; box-shadow: 0 6px 0 #d6cab2; }
+.btn.plain:hover { box-shadow: 0 4px 0 #d6cab2; }
+.note { color: var(--ink-soft); font-size: 1rem; }
+figure { margin-block-start: 2.4rem; }
+figcaption { margin-block-start: .8rem; }
+.chat { display: grid; gap: 1.1rem; padding: 1.4rem; border-radius: 10px; background: var(--ink); color: #f6f3ec; box-shadow: 5px 5px 0 #d6cab2; }
+.chat .me { justify-self: start; padding: .4rem 1rem; border-radius: 10px; background: var(--sun); color: var(--ink); }
+.chat ol { padding-inline-start: 1.5rem; }
+.plainlist { display: block; margin: 0; padding-inline-start: 1.3rem; list-style: disc; }
+.plainlist li { margin-block-end: .5rem; }
+dl, .guide details { border: 1.6px solid var(--ink); border-radius: 10px; background: #fdfcfa; }
+dl div { display: grid; grid-template-columns: 9rem 1fr; gap: .2rem 1rem; padding: .9rem 1.2rem; }
+dl div + div { border-block-start: 1px solid #d6cab2; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+@media (max-width: 560px) { dl div { grid-template-columns: 1fr; } }
+.steps { display: grid; gap: 2rem; padding: 0; list-style: none; counter-reset: step; }
+.steps > li { position: relative; min-width: 0; padding-inline-start: 3.4rem; counter-increment: step; }
+.steps > li::before { content: counter(step); position: absolute; inset-inline-start: 0; inset-block-start: 0; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1.6px solid var(--ink); border-radius: 50%; background: var(--sun); font: 700 1.05rem/1 var(--display); }
+.copy { display: flex; align-items: center; gap: .8rem; margin-block: .8rem; padding: .7rem .8rem; border-radius: 8px; background: var(--ink); color: #f6f3ec; }
+.copy pre { flex: 1; min-width: 0; font: .95rem/1.7 "JetBrains Mono", "Segoe UI", Tahoma, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy button { flex: none; padding: .45rem .9rem; border: 0; border-radius: 6px; background: var(--sun); color: var(--ink); font: 700 .95rem/1.4 "Segoe UI", Tahoma, Arial, sans-serif; cursor: pointer; }
+.copy button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.guide details { margin-block-end: .8rem; padding: .7rem 1.2rem; }
+.guide summary { font-weight: 700; cursor: pointer; }
+.guide details p { margin-block-start: .4rem; }
+.warn { margin-block-start: 2.6rem; padding: 1rem 1.2rem; border-radius: 10px; border: 1.6px solid var(--ink); background: #ffe9a3; }

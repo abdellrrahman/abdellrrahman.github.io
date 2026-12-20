@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moodle agent | Abdelrahman Kamel</title>
+  <meta name="description" content="مساعد مجاني بيتابع Moodle بدالك: المواعيد، ملفات المواد، وخطة المذاكرة. التنزيل والتشغيل خطوة بخطوة.">
+  <link rel="canonical" href="https://abdellrrahman.me/moodle-agent/">
+  <meta name="theme-color" content="#f6f3ec">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abdellrrahman.me/moodle-agent/">
+  <meta property="og:title" content="Moodle agent">
+  <meta property="og:description" content="مساعد مجاني بيتابع Moodle بدالك. التنزيل والتشغيل خطوة بخطوة.">
+  <meta property="og:image" content="https://abdellrrahman.me/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css?v=6">
+</head>
+<body class="guide">
+  <main>
+    <a class="back" href="/" dir="ltr">← abdellrrahman.me</a>
+
+    <h1><span class="hl">Moodle agent</span></h1>
+    <p class="lead">مساعد بيتابع Moodle بدالك. اسأله «عليّا إيه؟» وهو يجيبلك المواعيد، وينزّل ملفات المواد، ويعملك خطة تمشي عليها.</p>
+    <p class="actions">
+      <a class="btn" href="https://github.com/abdellrrahman/moodle-agent/archive/refs/heads/main.zip">نزّل الـ agent (ZIP)</a>
+      <a class="btn plain" href="https://github.com/abdellrrahman/moodle-agent">شوف الكود على GitHub</a>
+    </p>
+    <p class="note">مجاني و open source، ومحتاج اشتراك Claude مدفوع عشان يشتغل.</p>
+
+    <figure>
+      <div class="chat">
+        <p class="me">عليّا إيه الأسبوع ده؟</p>
+        <div>
+          <p>عليك 3 حاجات، الأقرب الأول:</p>
+          <ol>
+            <li>تقرير المعمل، بكرة 11:59 PM</li>
+            <li>شيت 4، الخميس 10:00 PM</li>
+            <li>عرض المشروع، الأحد 9:00 AM</li>
+          </ol>
+          <p>تحب نبدأ بأنهي واحدة؟</p>
+        </div>
+      </div>
+      <figcaption class="note">مثال للتوضيح، مش مواعيد حقيقية.</figcaption>
+    </figure>
+
+    <h2>بيعمل إيه؟</h2>
+    <ul class="plainlist">
+      <li><b>المواعيد:</b> كل الـ assignments اللي عليك، مترتبة بالأقرب.</li>
+      <li><b>الملفات:</b> بينزّل المحاضرات والشيتات اللي ناقصاك بس.</li>
+      <li><b>المذاكرة:</b> بيقسم المهمة لخطوات صغيرة، ويكتب مسودة وشرح تراجعهم.</li>
+      <li><b>التسليم:</b> بيوريك هيرفع إيه، ومش بيرفع حاجة غير لما توافق. ومش بيسلّم كويزات ولا امتحانات.</li>
+    </ul>
+
+    <h2>قبل ما تبدأ</h2>
+    <dl>
+      <div><dt>اشتراك Claude</dt><dd>لازم يكون مدفوع، زي Pro أو Max. الحساب المجاني مش هينفع.</dd></div>
+      <div><dt>جهاز Windows</dt><dd>خطوات الصفحة دي لـ Windows 10 أو 11.</dd></div>
+      <div><dt>حساب Moodle</dt><dd>معمول لـ Moodle بتاع جامعة المستقبل (FUE). <a href="#other">جامعة تانية؟</a></dd></div>
+    </dl>
+
+    <h2>التشغيل في 4 خطوات</h2>
+    <ol class="steps">
+      <li>
+        <h3>ثبّت Claude و Python</h3>
+        <p>نزّل <a href="https://claude.com/download">برنامج Claude</a> وسجّل دخول. وبعدها نزّل <a href="https://www.python.org/downloads/windows/">Python 3</a>.</p>
+        <p class="note">وانت بتثبّت Python، علّم على الاختيار اللي اسمه <bdi dir="ltr">Add python.exe to PATH</bdi>.</p>
+      </li>
+      <li>
+        <h3>نزّل الـ agent وفك الضغط</h3>
+        <p><a href="https://github.com/abdellrrahman/moodle-agent/archive/refs/heads/main.zip">نزّل ملف الـ ZIP</a>، ودوس عليه كليك يمين واختار <bdi dir="ltr">Extract All</bdi>.</p>
+        <p class="note">الفولدر الصح هو اللي جواه ملف <bdi dir="ltr">README.md</bdi> وفولدر <bdi dir="ltr">tools</bdi>.</p>
+      </li>
+      <li>
+        <h3>اربطه بحساب Moodle بتاعك</h3>
+        <p>افتح الفولدر، ودوس على شريط العنوان اللي فوق، واكتب <bdi dir="ltr">powershell</bdi> ودوس Enter. في الشاشة اللي هتفتح، الصق السطر ده:</p>
+        <div class="copy"><pre dir="ltr">powershell -ExecutionPolicy Bypass -File tools\moodle_get_token.ps1</pre></div>
+        <p>هيطلب الـ ID بتاعك من غير <bdi dir="ltr">@fue.edu.eg</bdi>، وبعده الباسورد.</p>
+        <p class="note">الباسورد بيروح لموقع Moodle بس ومش بيتحفظ. اللي بيتحفظ مفتاح دخول (token) في ملف اسمه <bdi dir="ltr">.env</bdi> على جهازك، فماتبعتش الملف ده لحد.</p>
+      </li>
+      <li>
+        <h3>افتحه في Claude واسأله</h3>
+        <p>افتح برنامج Claude، وادخل على تبويب <bdi dir="ltr">Code</bdi>، واختار الفولدر، واكتب:</p>
+        <div class="copy"><pre dir="auto">عليّا إيه على Moodle؟</pre></div>
+        <p class="note">لو Claude طلب إذن يشغّل أمر، اقراه الأول وبعدها وافق.</p>
+      </li>
+    </ol>
+
+    <h2>جرّب تقوله</h2>
+    <div class="copy"><pre dir="auto">قسّملي أول مهمة لخطوات صغيرة، كل خطوة 20 دقيقة.</pre></div>
+    <div class="copy"><pre dir="auto">اعملي ملف courses.json لموادي، وخلي لكل مادة فولدر جوه Documents.</pre></div>
+    <div class="copy"><pre dir="auto">وريني ملفات المواد اللي ناقصاني من غير ما تنزّل حاجة.</pre></div>
+    <div class="copy"><pre dir="auto">عندي كويز قريب، اعملي ملخص وأسئلة تدريب من المحاضرات.</pre></div>
+
+    <h2>لو حاجة ماشتغلتش</h2>
+    <details>
+      <summary>بيقول <bdi dir="ltr">invalidtoken</bdi></summary>
+      <p>مفتاح الدخول بينتهي كل كام يوم. كرّر الخطوة 3 وهيرجع يشتغل.</p>
+    </details>
+    <details>
+      <summary>بيقول إن Python مش موجود</summary>
+      <p>ثبّت Python تاني وعلّم على <bdi dir="ltr">Add python.exe to PATH</bdi>، وبعدها اقفل برنامج Claude وافتحه.</p>
+    </details>
+    <details>
+      <summary>بيقول إن ملف <bdi dir="ltr">moodle_get_token.ps1</bdi> مش موجود</summary>
+      <p>انت غالبًا فاتح الفولدر الغلط. ادخل على الفولدر اللي جواه <bdi dir="ltr">tools</bdi> وجرّب تاني.</p>
+    </details>
+    <details id="other">
+      <summary>أنا في جامعة تانية</summary>
+      <p>ممكن يشتغل لو جامعتك مفعّلة تطبيق Moodle على الموبايل، بس ماجربتوش غير على FUE. افتح <bdi dir="ltr">tools\moodle_get_token.ps1</bdi> بـ Notepad، وغيّر الرابط اللي في سطر <bdi dir="ltr">$site</bdi> لرابط Moodle بتاعك قبل الخطوة 3.</p>
+    </details>
+
+    <p class="warn"><b>المسودة بداية، مش تسليم.</b> راجعها واكتبها بأسلوبك، واتأكد من قواعد الـ AI في المادة. انت المسؤول عن اللي بتسلّمه.</p>
+
+    <footer>
+      <span dir="ltr">© 2026 Abdelrahman Kamel</span>
+      <span>عندك سؤال؟ <a href="mailto:hello@abdellrrahman.me">hello@abdellrrahman.me</a></span>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.copy').forEach(box => {
+      const b = document.createElement('button');
+      b.textContent = 'انسخ';
+      b.onclick = async () => {
+        try { await navigator.clipboard.writeText(box.querySelector('pre').textContent); b.textContent = 'اتنسخ'; }
+        catch { b.textContent = 'انسخه بإيدك'; }
+        setTimeout(() => b.textContent = 'انسخ', 1800);
+      };
+      box.append(b);
+    });
+    // A link to #other opens that answer.
+    document.querySelector('a[href="#other"]').onclick = () => document.getElementById('other').open = true;
+  </script>
+</body>
+</html>
