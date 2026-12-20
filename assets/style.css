@@ -62,11 +62,12 @@ li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no gap beside an odd la
 /* Raise ?v= here, and on style.css in both HTML pages, whenever the file changes: browsers keep old copies.
    poses.png: one row per pose, two 48x54 frames each, shown at double size.
    The character stands on the card's bottom edge and its head pokes out the top. */
-.pose { flex: none; align-self: end; width: 96px; height: 108px; margin-inline-start: auto; margin-block: -3rem -1.2rem; background: url("/assets/poses.png?v=2") 0 0 / 192px 540px; image-rendering: pixelated; }
+.pose { flex: none; align-self: end; width: 96px; height: 108px; margin-inline-start: auto; margin-block: -3rem -1.2rem; background: url("/assets/poses.png?v=3") 0 0 / 192px 648px; image-rendering: pixelated; }
 .laptop { background-position-y: -108px; }
 .phone { background-position-y: -216px; }
 .book { background-position-y: -324px; }
 .play { background-position-y: -432px; }
+.mail { background-position-y: -540px; }
 @keyframes frames { to { background-position-x: -192px; } }
 @media (prefers-reduced-motion: no-preference) {
   .card:hover .pose, .card:focus-visible .pose { background-position-x: 0; animation: frames .7s steps(2) infinite; }
@@ -99,6 +100,7 @@ li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no gap beside an odd la
 .blue { background: #a9d6ff; }
 .peach { background: #ffcfb0; }
 .sand { background: #f3e6d3; }
+.lemon { background: #ffe994; }
 
 .btn { display: inline-block; margin-block-start: 2rem; padding: .85rem 1.45rem; border-radius: 8px; background: var(--sun); box-shadow: 0 6px 0 var(--live); font-weight: 700; }
 .btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--live); }
