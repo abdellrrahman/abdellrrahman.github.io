@@ -13,7 +13,7 @@
 @font-face {
   font-family: "Arabic Pixel 2";
   src: url("/assets/fonts/arabic-pixel-2.ttf") format("truetype");
-  font-display: swap;
+  font-display: block; /* never flash the fallback font in the bubble */
 }
 
 @font-face {
@@ -204,6 +204,9 @@ dd { margin: 0; }
 [data-theme="dark"] :is(.hl, .btn:not(.plain), .chat .me, .copy button) { color: var(--night); }
 [data-theme="dark"] .avatar { box-shadow: 5px 5px 0 var(--sun); }
 [data-theme="dark"] .sleeper p { box-shadow: 3px 3px 0 var(--pink); }
+/* Same drawings with a light "z"; the original is near black. */
+[data-theme="dark"] .sleeper summary { background-image: url("/assets/bed-dark.png"); }
+[data-theme="dark"] .sleeping { content: url("/assets/sleeping-dark.png"); }
 
 /* One colour per card, taken from its icon's class: the icon tile and the shadow. */
 [data-theme="dark"] .card { --c: var(--violet); box-shadow: 5px 5px 0 var(--c); }
