@@ -80,6 +80,8 @@ li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no gap beside an odd la
 .card i { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border: 1.6px solid var(--ink); border-radius: 8px; }
 .card svg { width: 1.6rem; height: 1.6rem; }
 .card b { display: block; font: 700 1.15rem/1.3 var(--display); }
+/* One line, so this card is as tall as the rest: it runs into the empty edge of the pose image. */
+.address { display: block; margin-inline-end: -2rem; font-size: .95rem; line-height: 1.7rem; white-space: nowrap; }
 h2 { margin-block: 3rem 1.2rem; font: 700 1.8rem/1.2 var(--display); }
 .project { display: grid; gap: .6rem; margin-block-end: 1.4rem; }
 .project b { font-size: 1.4rem; }
